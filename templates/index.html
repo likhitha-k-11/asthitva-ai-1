@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Asthitva Ai – AI Legal Companion</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to bottom right, #ffe6f0, #f0f8ff);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px;
+            color: #333;
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: url('https://upload.wikimedia.org/wikipedia/en/4/41/Flag_of_India.svg') no-repeat center center;
+            background-size: cover;
+            opacity: 0.05;
+            z-index: 0;
+        }
+
+        h1, h2 { z-index: 1; text-align: center; }
+        h1 { color: #d63384; margin-bottom: 5px; }
+        h2 { color: #6f42c1; margin-top: 0; }
+
+        .icon-header {
+            font-size: 50px;
+            color: #fd7e14;
+            margin-bottom: 15px;
+            z-index: 1;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+            z-index: 1;
+        }
+
+        input[type="text"] {
+            padding: 10px;
+            width: 320px;
+            border-radius: 12px;
+            border: 2px solid #d63384;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 10px 25px;
+            font-size: 16px;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button.ask {
+            background-color: #fd7e14;
+            color: white;
+        }
+
+        button.ask:hover {
+            background-color: #d63384;
+        }
+
+        .card {
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 20px;
+            width: 420px;
+            text-align: center;
+            z-index: 1;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .response-card {
+            background-color: #fff3cd;
+            border-left: 6px solid #ffeeba;
+        }
+
+        .alert-card {
+            background-color: #f8d7da;
+            border-left: 6px solid #f5c6cb;
+            color: #721c24;
+            font-weight: bold;
+        }
+
+        .follow-up {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .follow-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        footer {
+            margin-top: 50px;
+            font-size: 12px;
+            color: #555;
+            text-align: center;
+            z-index: 1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header Icons -->
+    <div class="icon-header">
+        <i class="fa-solid fa-venus"></i>
+        <i class="fa-solid fa-scale-balanced"></i>
+    </div>
+
+    <h1>Asthitva Ai</h1>
+    <h2>AI Legal Companion for Women</h2>
+
+    <!-- Alert -->
+    {% if alert %}
+        <div class="card alert-card">{{ alert }}</div>
+    {% endif %}
+
+    <!-- Ask Question -->
+    <form method="post">
+        <input type="text" name="query" placeholder="Ask your legal question safely" required>
+        <!-- 🌐 Language Selector (PASTE HERE) -->
+    <select name="language" style="padding:8px; border-radius:10px; border:2px solid #d63384;">
+        <option value="en">English</option>
+        <option value="hi">हिन्दी</option>
+        <option value="te">తెలుగు</option>
+    </select>
+
+        <button type="submit" class="ask">
+            <i class="fa-solid fa-question"></i> Ask
+        </button>
+    </form>
+
+    <!-- AI Response -->
+    {% if response %}
+        <div class="card response-card">
+            <b>Guidance:</b>
+            <p>{{ response }}</p>
+
+            <!-- 🔊 Voice Assistant Button (PASTE HERE) -->
+<button onclick="speak()" class="ask">
+    🔊 Listen
+</button>
+
+
+               {% if follow_up %}
+    <div class="follow-up">
+        {{ follow_up }}
+    </div>
+
+    <div class="follow-buttons">
+        <form method="post">
+            <input type="hidden" name="last_question" value="{{ last_question }}">
+            <button name="choice" value="steps" class="ask">Further Steps</button>
+        </form>
+
+        <form method="post">
+            <input type="hidden" name="last_question" value="{{ last_question }}">
+            <button name="choice" value="info" class="ask">Just Information</button>
+        </form>
+    </div>
+{% endif %}
+     </div>
+    {% endif %}
+
+    <footer>
+        ⚖️ This tool provides general legal awareness and is not a substitute for professional legal advice.
+    </footer>
+<script>
+function speak() {
+    const text = document.querySelector(".response-card").innerText;
+    const msg = new SpeechSynthesisUtterance(text);
+    msg.lang = "en-IN";
+    window.speechSynthesis.speak(msg);
+}
+</script>
+
+</body>
+</html>
